@@ -1,0 +1,163 @@
+/* Custom styles to complement Bootstrap */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom color variables */
+:root {
+    --agri-green: #198754;
+    --agri-yellow: #ffc107;
+    --agri-light-green: #d1e7dd;
+}
+
+/* Hero section adjustments */
+.hero-section {
+    background: linear-gradient(135deg, var(--agri-green) 0%, #20c997 100%);
+    min-height: 100vh;
+}
+
+/* Product card hover effects */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+
+/* Custom button styles */
+.btn-success {
+    background-color: var(--agri-green);
+    border-color: var(--agri-green);
+}
+
+.btn-success:hover {
+    background-color: #157347;
+    border-color: #146c43;
+}
+
+.btn-warning {
+    background-color: var(--agri-yellow);
+    border-color: var(--agri-yellow);
+    color: #000;
+}
+
+/* Navbar brand styling */
+.navbar-brand small {
+    font-size: 0.7rem !important;
+    font-weight: normal;
+}
+
+/* Card image overlay improvements */
+.card-img-overlay h5 {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Footer link hover effects */
+footer a:hover {
+    color: white !important;
+    text-decoration: underline !important;
+}
+
+/* Product grid responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section .display-4 {
+        font-size: 2rem;
+    }
+    
+    .hero-section .lead {
+        font-size: 1rem;
+    }
+    
+    .product-card .card-body {
+        padding: 1rem;
+    }
+}
+
+/* Cart item styling */
+.cart-item {
+    transition: background-color 0.3s ease;
+}
+
+.cart-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Quantity input styling */
+.quantity-input {
+    max-width: 60px;
+}
+
+/* Badge styling */
+.badge {
+    font-size: 0.7rem;
+}
+
+/* Sticky positioning for cart summary */
+@media (min-width: 992px) {
+    .sticky-top {
+        top: 100px !important;
+    }
+}
+
+/* Loading states */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Form improvements */
+.form-control:focus {
+    border-color: var(--agri-green);
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+/* Rating stars */
+.text-warning i {
+    font-size: 0.8rem;
+}
+
+/* Product filters */
+.btn-check:checked + .btn-outline-success {
+    background-color: var(--agri-green);
+    border-color: var(--agri-green);
+}
+
+/* Animation for page transitions */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--agri-green);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #157347;
+}
+
+/* Print styles */
+@media print {
+    .navbar, .footer, .btn {
+        display: none !important;
+    }
+}

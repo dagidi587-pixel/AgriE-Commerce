@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - AgriE-Commerce</title>
+    <link rel="stylesheet" href="vendor_Dashboard.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <h1>Agri<span>E-Commerce</span></h1>
+                    <p class="tagline">Vendor Dashboard</p>
+                </div>
+                <div class="nav-links">
+                    <a href="index.html">Back to Store</a>
+                    <a href="#dashboard" class="active">Dashboard</a>
+                   
+                    <a href="#analytics">Analytics</a>
+                    
+                </div>
+                <div class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-title">
+                <h1>Welcome, Farmer John!</h1>
+                <p>Manage your products, orders, and farm business</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Stats -->
+    <section class="dashboard-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <h3>Total Earnings</h3>
+                        <div class="stat-value">1,792,800 Birr</div>
+                        <p>This month</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-content">
+                        <h3>Active Products</h3>
+                        <div class="stat-value">24</div>
+                        <p>Listed items</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-content">
+                        <h3>Pending Orders</h3>
+                        <div class="stat-value">8</div>
+                        <p>Need attention</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <h3>Customer Rating</h3>
+                        <div class="stat-value">4.8/5</div>
+                        <p>Based on 156 reviews</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Management -->
+    <section id="products" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Manage Products</h2>
+                <p class="section-subtitle">Add, edit, or remove your farm products</p>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="dashboard-left">
+                    <div class="form-container">
+                        <h3>Add New Product</h3>
+                        <form class="product-form">
+                            <div class="input-group">
+                                <input type="text" placeholder="Product Name" required>
+                            </div>
+                            <div class="input-group">
+                                <textarea placeholder="Product Description" rows="3" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="input-group">
+                                    <input type="number" placeholder="Price (Birr)" required>
+                                </div>
+                                <div class="input-group">
+                                    <input type="number" placeholder="Stock Quantity" required>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <select required>
+                                    <option value="">Select Category</option>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="grains">Grains</option>
+                                    <option value="dairy">Dairy</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="submit-btn">Add Product</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="dashboard-right">
+                    <div class="product-list-container">
+                        <h3>Your Products</h3>
+                        <div class="product-list">
+                            <div class="product-item">
+                                <div class="product-icon"></div>
+                                <div class="product-details">
+                                    <h4>Organic Tomatoes</h4>
+                                    <p>Price: 344 Birr /kg | Stock: 50kg</p>
+                                    <p class="product-category">Vegetables</p>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="edit-btn">Edit</button>
+                                    <button class="delete-btn">Delete</button>
+                                </div>
+                            </div>
+                            
+                            <div class="product-item">
+                                <div class="product-icon"></div>
+                                <div class="product-details">
+                                    <h4>Fresh Carrots</h4>
+                                    <p>Price: 200 Birr/kg | Stock: 75kg</p>
+                                    <p class="product-category">Vegetables</p>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="edit-btn">Edit</button>
+                                    <button class="delete-btn">Delete</button>
+                                </div>
+                            </div>
+                            
+                            <div class="product-item">
+                                <div class="product-icon">🌾</div>
+                                <div class="product-details">
+                                    <h4>Whole Wheat</h4>
+                                    <p>Price: 500 Birr /kg | Stock: 100kg</p>
+                                    <p class="product-category">Grains</p>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="edit-btn">Edit</button>
+                                    <button class="delete-btn">Delete</button>
+                                </div>
+                            </div>
+                            
+                            <div class="product-item">
+                                <div class="product-icon"></div>
+                                <div class="product-details">
+                                    <h4>Organic Apples</h4>
+                                    <p>Price: 400 Birr/kg | Stock: 60kg</p>
+                                    <p class="product-category">Fruits</p>
+                                </div>
+                                <div class="product-actions">
+                                    <button class="edit-btn">Edit</button>
+                                    <button class="delete-btn">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Orders Management -->
+    <section id="orders" class="dashboard-section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Recent Orders</h2>
+                <p class="section-subtitle">Manage customer orders and shipments</p>
+            </div>
+            
+            <div class="orders-container">
+                <div class="orders-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-001</td>
+                                <td>John Doe</td>
+                                <td>Organic Tomatoes (5kg)</td>
+                                <td>104 Birr</td>
+                                <td><span class="status status-pending">Pending</span></td>
+                                <td><button class="action-btn">Process</button></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-002</td>
+                                <td>Jane Smith</td>
+                                <td>Fresh Carrots (3kg)</td>
+                                <td>129 Birr</td>
+                                <td><span class="status status-shipped">Shipped</span></td>
+                                <td><button class="action-btn">Track</button></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-003</td>
+                                <td>Mike Johnson</td>
+                                <td>Whole Wheat (10kg)</td>
+                                <td>98 Birr</td>
+                                <td><span class="status status-delivered">Delivered</span></td>
+                                <td><button class="action-btn">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-004</td>
+                                <td>Sarah Williams</td>
+                                <td>Organic Apples (4kg)</td>
+                                <td>123 Birr</td>
+                                <td><span class="status status-pending">Pending</span></td>
+                                <td><button class="action-btn">Process</button></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-005</td>
+                                <td>Robert Brown</td>
+                                <td>Mixed Vegetables (8kg)</td>
+                                <td>125 Birr</td>
+                                <td><span class="status status-processing">Processing</span></td>
+                                <td><button class="action-btn">Update</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section id="analytics" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Business Analytics</h2>
+                <p class="section-subtitle">Track your farm business performance</p>
+            </div>
+            
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="analytics-header">
+                        <h3>Sales Overview</h3>
+                        <div class="analytics-icon">📈</div>
+                    </div>
+                    <div class="analytics-content">
+                        <div class="analytics-item">
+                            <span>Today's Sales</span>
+                            <span class="analytics-value">64,800 Birr</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span>This Week</span>
+                            <span class="analytics-value">371,520 Birr</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span>This Month</span>
+                            <span class="analytics-value">1,792,800 Birr </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analytics-card">
+                    <div class="analytics-header">
+                        <h3>Top Products</h3>
+                        <div class="analytics-icon">🥇</div>
+                    </div>
+                    <div class="analytics-content">
+                        <div class="analytics-item">
+                            <span>Organic Tomatoes</span>
+                            <span class="analytics-value">154 sold</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span>Fresh Carrots</span>
+                            <span class="analytics-value">128 sold</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span>Whole Wheat</span>
+                            <span class="analytics-value">89 sold</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analytics-card">
+                    <div class="analytics-header">
+                        <h3>Customer Insights</h3>
+                        <div class="analytics-icon">👥</div>
+                    </div>
+                    <div class="analytics-content">
+                        <div class="analytics-item">
+                            <span>Total Customers</span>
+                            <span class="analytics-value">156</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span>Repeat Customers</span>
+                            <span class="analytics-value">42%</span>
+                        </div>
+                        <div class="analytics-item">
+                            <span>Average Rating</span>
+                            <span class="analytics-value">4.8/5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Vendor Dashboard</h3>
+                    <p>Manage your farm products and orders efficiently. Grow your agricultural business with our platform.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home Store</a>
+                    <a href="#products">My Products</a>
+                    <a href="#orders">Orders</a>
+                    <a href="#analytics">Analytics</a>
+                    <a href="#profile">My Profile</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <p>Email: vendor@agriecommerce.com</p>
+                    <p>Phone: +251 956688</p>
+                    <p>Help Center: 24/7 Available</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 AgriE-Commerce Vendor Dashboard. All rights reserved.</p>
+                <p class="footer-tag">Empowering farmers since 2023</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

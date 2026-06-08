@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - AgriE-Commerce</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                Agri<span class="text-warning">E-Commerce</span>
+            </a>
+            
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="cart.html">
+                    <i class="bi bi-arrow-left"></i> Back to Cart
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Progress -->
+    <section class="py-3 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px;">
+                                <i class="bi bi-cart-check"></i>
+                            </div>
+                            <span class="text-success fw-bold">Cart</span>
+                        </div>
+                        <div class="flex-fill mx-3">
+                            <hr class="border-success">
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px;">
+                                <i class="bi bi-credit-card"></i>
+                            </div>
+                            <span class="text-success fw-bold">Checkout</span>
+                        </div>
+                        <div class="flex-fill mx-3">
+                            <hr class="border-muted">
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-light text-muted rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px;">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <span class="text-muted">Complete</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Form -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Checkout Form -->
+                <div class="col-lg-7">
+                    <h3 class="text-success mb-4">Checkout Details</h3>
+                    
+                    <form>
+                        <!-- Shipping Information -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-truck me-2"></i>Shipping Information
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">First Name *</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Last Name *</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="email" class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="phone" class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-control" id="phone" placeholder="+251 9XX XXX XXX" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="address" class="form-label">Street Address *</label>
+                                        <input type="text" class="form-control" id="address" placeholder="123 Main Street" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="city" class="form-label">City *</label>
+                                        <input type="text" class="form-control" id="city" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="region" class="form-label">Region *</label>
+                                        <select class="form-select" id="region" required>
+                                            <option value="">Choose Region</option>
+                                            <option value="addis-ababa">Addis Ababa</option>
+                                            <option value="oromia">Oromia</option>
+                                            <option value="amhara">Amhara</option>
+                                            <option value="tigray">Tigray</option>
+                                            <option value="snnp">SNNP</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Delivery Options -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-calendar-check me-2"></i>Delivery Options
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="delivery" id="standard" value="standard" checked>
+                                            <label class="form-check-label" for="standard">
+                                                <strong>Standard Delivery (Free)</strong>
+                                                <br><small class="text-muted">2-3 business days</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="delivery" id="express" value="express">
+                                            <label class="form-check-label" for="express">
+                                                <strong>Express Delivery (+50 Birr)</strong>
+                                                <br><small class="text-muted">Next business day</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="delivery" id="same-day" value="same-day">
+                                            <label class="form-check-label" for="same-day">
+                                                <strong>Same Day Delivery (+100 Birr)</strong>
+                                                <br><small class="text-muted">Within 6 hours (Addis Ababa only)</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-credit-card me-2"></i>Payment Method
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="payment" id="cash" value="cash" checked>
+                                            <label class="form-check-label" for="cash">
+                                                <i class="bi bi-cash me-2"></i><strong>Cash on Delivery</strong>
+                                                <br><small class="text-muted">Pay when you receive your order</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="payment" id="mobile" value="mobile">
+                                            <label class="form-check-label" for="mobile">
+                                                <i class="bi bi-phone me-2"></i><strong>Mobile Money</strong>
+                                                <br><small class="text-muted">M-Birr, HelloCash, etc.</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="payment" id="bank" value="bank">
+                                            <label class="form-check-label" for="bank">
+                                                <i class="bi bi-bank me-2"></i><strong>Bank Transfer</strong>
+                                                <br><small class="text-muted">Direct bank transfer</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Special Instructions -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-chat-text me-2"></i>Special Instructions
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <textarea class="form-control" rows="3" placeholder="Any special delivery instructions or notes..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-5">
+                    <div class="card sticky-top" style="top: 20px;">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Order Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- Order Items -->
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <img src="imges/imges/ov.jpg" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;" alt="Seeds">
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0">Organic Vegetable Seeds</h6>
+                                        <small class="text-muted">Qty: 2</small>
+                                    </div>
+                                    <span class="fw-bold">400 Birr</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <img src="imges/imges/DIY_organic_fertilizer_.jpg" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;" alt="Fertilizer">
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0">Organic Fertilizer</h6>
+                                        <small class="text-muted">Qty: 1</small>
+                                    </div>
+                                    <span class="fw-bold">400 Birr</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="imges/imges/tool.jpg" class="rounded me-3" style="width: 50px; height: 50px; object-fit: cover;" alt="Tools">
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0">Garden Tool Set</h6>
+                                        <small class="text-muted">Qty: 1</small>
+                                    </div>
+                                    <span class="fw-bold">2000 Birr</span>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <!-- Price Breakdown -->
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span>2800 Birr</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Delivery:</span>
+                                <span id="deliveryFee">Free</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tax (5%):</span>
+                                <span>140 Birr</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="h5">Total:</span>
+                                <span class="h5 text-success fw-bold" id="totalAmount">2940 Birr</span>
+                            </div>
+
+                            <!-- Place Order Button -->
+                            <div class="d-grid">
+                                <button type="button" class="btn btn-success btn-lg" onclick="placeOrder()">
+                                    <i class="bi bi-check-circle me-2"></i>Place Order
+                                </button>
+                            </div>
+
+                            <!-- Security Notice -->
+                            <div class="mt-3 text-center">
+                                <small class="text-muted">
+                                    <i class="bi bi-shield-check me-1"></i>
+                                    Your information is secure and protected
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-success text-white py-4">
+        <div class="container">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 AgriE-Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Checkout JavaScript -->
+    <script>
+        // Update delivery fee based on selection
+        document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const deliveryFeeElement = document.getElementById('deliveryFee');
+                const totalElement = document.getElementById('totalAmount');
+                let deliveryFee = 0;
+                let baseTotal = 2940; // Base total without delivery
+
+                switch(this.value) {
+                    case 'express':
+                        deliveryFee = 50;
+                        deliveryFeeElement.textContent = '50 Birr';
+                        break;
+                    case 'same-day':
+                        deliveryFee = 100;
+                        deliveryFeeElement.textContent = '100 Birr';
+                        break;
+                    default:
+                        deliveryFee = 0;
+                        deliveryFeeElement.textContent = 'Free';
+                }
+
+                totalElement.textContent = (baseTotal + deliveryFee) + ' Birr';
+            });
+        });
+
+        function placeOrder() {
+            // Basic form validation
+            const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'address', 'city', 'region'];
+            let isValid = true;
+
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+
+            if (isValid) {
+                // Simulate order placement
+                alert('Order placed successfully! You will receive a confirmation email shortly.');
+                // In a real application, this would submit the form to the server
+                window.location.href = 'confirmation.html';
+            } else {
+                alert('Please fill in all required fields.');
+            }
+        }
+    </script>
+</body>
+</html>

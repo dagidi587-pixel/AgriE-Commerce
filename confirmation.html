@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - AgriE-Commerce</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background-color: #f5f7fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .header { background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%); padding: 20px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header-content { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-section { color: white; }
+        .logo { font-size: 1.8rem; font-weight: bold; margin-bottom: 5px; }
+        .logo span { color: #ffd700; }
+        .tagline { color: #c8e6c9; font-size: 0.9rem; }
+        .navbar { display: flex; gap: 20px; }
+        .navbar a { color: white; text-decoration: none; font-weight: 600; padding: 8px 15px; border-radius: 5px; transition: all 0.3s ease; }
+        .navbar a:hover { background-color: rgba(255,255,255,0.1); }
+        .confirmation-section { padding: 60px 0; }
+        .success-card { background: linear-gradient(135deg, #4caf50, #2e7d32); color: white; padding: 50px 40px; border-radius: 15px; text-align: center; margin-bottom: 40px; box-shadow: 0 10px 30px rgba(76,175,80,0.3); animation: slideDown 0.6s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        .success-icon { width: 100px; height: 100px; background: white; color: #4caf50; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: bold; margin: 0 auto 25px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); animation: checkmark 0.8s ease 0.3s both; }
+        @keyframes checkmark { 0% { transform: scale(0) rotate(0deg); } 50% { transform: scale(1.2) rotate(180deg); } 100% { transform: scale(1) rotate(360deg); } }
+        .success-title { font-size: 2.5rem; margin-bottom: 15px; font-weight: bold; }
+        .success-message { font-size: 1.2rem; margin-bottom: 25px; opacity: 0.95; }
+        .order-number { display: inline-block; background: rgba(255,255,255,0.2); padding: 15px 30px; border-radius: 10px; font-size: 1.1rem; }
+        .order-number .label { opacity: 0.9; margin-right: 10px; }
+        .order-number .number { font-weight: bold; font-size: 1.3rem; letter-spacing: 1px; }
+        .details-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; margin-bottom: 40px; }
+        .info-card { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 25px; }
+        .card-header { margin-bottom: 20px; }
+        .card-header h2 { color: #2e7d32; font-size: 1.4rem; font-weight: 600; }
+        .info-content { display: flex; flex-direction: column; gap: 15px; }
+        .info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: #666; font-weight: 500; }
+        .info-value { color: #333; font-weight: 600; }
+        .status-badge { background: linear-gradient(135deg, #ff9800, #f57c00); color: white; padding: 6px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
+        .delivery-details, .delivery-method { margin-bottom: 20px; }
+        .delivery-details h4, .delivery-method h4 { color: #2e7d32; margin-bottom: 10px; font-size: 1.1rem; }
+        .delivery-details p, .delivery-method p { color: #666; margin-bottom: 5px; }
+        .delivery-note { color: #4caf50; font-weight: 600; margin-top: 10px; }
+        .order-items { display: flex; flex-direction: column; gap: 20px; }
+        .order-item { display: flex; gap: 15px; align-items: center; padding: 15px; background: #f9f9f9; border-radius: 10px; transition: transform 0.3s ease; }
+        .order-item:hover { transform: translateX(5px); background: #f5f5f5; }
+        .item-image { width: 80px; height: 80px; border-radius: 8px; background-size: cover; background-position: center; flex-shrink: 0; }
+        .tomato-img { background-image: url('imges/imges/tom.jpg'); }
+        .carrot-img { background-image: url('imges/imges/car.jpg'); }
+        .apple-img { background-image: url('imges/imges/apple.jpg'); }
+        .item-info { flex: 1; }
+        .item-info h4 { color: #333; margin-bottom: 5px; font-size: 1.1rem; }
+        .item-meta { color: #666; font-size: 0.9rem; margin-bottom: 3px; }
+        .item-total { font-weight: bold; color: #4caf50; font-size: 1.2rem; }
+        .summary-card { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 25px; position: sticky; top: 20px; }
+        .summary-content { display: flex; flex-direction: column; gap: 15px; }
+        .summary-row { display: flex; justify-content: space-between; font-size: 1rem; }
+        .summary-row span:first-child { color: #666; }
+        .summary-row span:last-child { font-weight: 600; color: #333; }
+        .summary-row .free { color: #4caf50; font-weight: bold; }
+        .summary-divider { height: 2px; background: linear-gradient(90deg, transparent, #e0e0e0, transparent); margin: 10px 0; }
+        .summary-row.total { padding-top: 15px; border-top: 2px solid #f0f0f0; font-size: 1.2rem; }
+        .summary-row.total span { font-weight: bold; }
+        .total-amount { color: #2e7d32 !important; font-size: 1.8rem !important; }
+        .next-steps-card { background: linear-gradient(135deg, #e8f5e9, #f1f8f4); border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 25px; }
+        .steps-content { display: flex; flex-direction: column; gap: 20px; }
+        .step-item { display: flex; gap: 15px; align-items: flex-start; }
+        .step-number { width: 40px; height: 40px; background: linear-gradient(135deg, #4caf50, #2e7d32); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; flex-shrink: 0; }
+        .step-text h4 { color: #2e7d32; margin-bottom: 5px; font-size: 1.05rem; }
+        .step-text p { color: #666; font-size: 0.9rem; }
+        .support-card { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); text-align: center; }
+        .support-icon { font-size: 3rem; margin-bottom: 15px; }
+        .support-card h3 { color: #2e7d32; margin-bottom: 10px; font-size: 1.4rem; }
+        .support-card p { color: #666; margin-bottom: 20px; }
+        .support-buttons { display: flex; flex-direction: column; gap: 10px; }
+        .btn-contact, .btn-call { padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; display: block; }
+        .btn-contact { background: linear-gradient(135deg, #4caf50, #2e7d32); color: white; }
+        .btn-contact:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(76,175,80,0.3); }
+        .btn-call { background: #f5f5f5; color: #2e7d32; border: 2px solid #e0e0e0; }
+        .btn-call:hover { background: #e8f5e9; border-color: #4caf50; }
+        .action-buttons { display: flex; gap: 15px; justify-content: center; margin-bottom: 40px; }
+        .btn-home, .btn-continue { padding: 15px 30px; border-radius: 10px; font-size: 1.05rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; display: inline-block; }
+        .btn-home { background: linear-gradient(135deg, #2196f3, #1565c0); color: white; }
+        .btn-home:hover { transform: translateY(-3px); box-shadow: 0 5px 20px rgba(33,150,243,0.3); }
+        .btn-continue { background: linear-gradient(135deg, #4caf50, #2e7d32); color: white; }
+        .btn-continue:hover { transform: translateY(-3px); box-shadow: 0 5px 20px rgba(76,175,80,0.3); }
+        .thank-you-card { background: linear-gradient(135deg, #fff3e0, #ffe0b2); padding: 40px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(255,152,0,0.2); }
+        .thank-you-card h2 { color: #f57c00; font-size: 1.8rem; margin-bottom: 15px; }
+        .thank-you-card p { color: #666; font-size: 1.1rem; line-height: 1.8; }
+        .footer { background: linear-gradient(135deg, #2e7d32, #1b5e20); color: white; padding: 60px 0 30px; margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-col h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .footer-col h3 span { color: #ffd700; }
+        .footer-col h4 { font-size: 1.3rem; margin-bottom: 15px; }
+        .footer-col p { color: #c8e6c9; margin-bottom: 10px; }
+        .footer-col a { display: block; color: #c8e6c9; text-decoration: none; margin-bottom: 10px; transition: color 0.3s ease; }
+        .footer-col a:hover { color: #ffd700; }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); color: #c8e6c9; }
+        @media (max-width: 1024px) { .details-grid { grid-template-columns: 1fr; } .summary-card { position: static; } .footer-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) { .header-content { flex-direction: column; gap: 15px; } .navbar { flex-wrap: wrap; justify-content: center; gap: 10px; } .navbar a { font-size: 0.85rem; padding: 6px 10px; } .success-card { padding: 30px 20px; } .success-icon { width: 80px; height: 80px; font-size: 3rem; } .success-title { font-size: 1.8rem; } .success-message { font-size: 1rem; } .info-card, .summary-card, .next-steps-card, .support-card { padding: 20px; } .order-item { flex-direction: column; align-items: flex-start; } .item-image { width: 100%; height: 150px; } .action-buttons { flex-direction: column; } .btn-home, .btn-continue { width: 100%; } .footer-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 480px) { .success-title { font-size: 1.5rem; } .order-number { padding: 10px 20px; font-size: 0.95rem; } .order-number .number { font-size: 1.1rem; } .card-header h2 { font-size: 1.2rem; } .thank-you-card { padding: 25px; } .thank-you-card h2 { font-size: 1.4rem; } .thank-you-card p { font-size: 1rem; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1 class="logo">Agri<span>E-Commerce</span></h1>
+                <p class="tagline">Fresh from farm to your home</p>
+            </div>
+            <nav class="navbar">
+                <a href="index.html">Home</a>
+                <a href="Product.html">Products</a>
+                <a href="Cart.html">Cart</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="confirmation-section">
+        <div class="container">
+            <div class="success-card">
+                <div class="success-icon">✓</div>
+                <h1 class="success-title">Order Placed Successfully!</h1>
+                <p class="success-message">Thank you for your order. We've received your order and will process it shortly.</p>
+                <div class="order-number">
+                    <span class="label">Order Number:</span>
+                    <span class="number">#ORD-2025-001234</span>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="details-left">
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h2>📦 Order Information</h2>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-row">
+                                <span class="info-label">Order Date:</span>
+                                <span class="info-value">December 3, 2025</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Order Number:</span>
+                                <span class="info-value">#ORD-2025-001234</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Payment Method:</span>
+                                <span class="info-value">Cash on Delivery</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Order Status:</span>
+                                <span class="status-badge">Processing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h2>🚚 Delivery Information</h2>
+                        </div>
+                        <div class="info-content">
+                            <div class="delivery-details">
+                                <h4>Delivery Address:</h4>
+                                <p>Abebe Kebede</p>
+                                <p>Haramaya University</p>
+                                <p>Oromia Region, Ethiopia</p>
+                                <p>Phone: +251 912 733 783</p>
+                            </div>
+                            <div class="delivery-method">
+                                <h4>Delivery Method:</h4>
+                                <p>Standard Delivery (2-3 business days)</p>
+                                <p class="delivery-note">Expected delivery: December 5-6, 2025</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <h2>🛒 Order Items</h2>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <div class="item-image tomato-img"></div>
+                                <div class="item-info">
+                                    <h4>Organic Tomatoes</h4>
+                                    <p class="item-meta">Quantity: 5 kg</p>
+                                    <p class="item-meta">Price: 350 Birr/kg</p>
+                                </div>
+                                <div class="item-total">1,750 Birr</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="item-image carrot-img"></div>
+                                <div class="item-info">
+                                    <h4>Fresh Carrots</h4>
+                                    <p class="item-meta">Quantity: 3 kg</p>
+                                    <p class="item-meta">Price: 288 Birr/kg</p>
+                                </div>
+                                <div class="item-total">864 Birr</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="item-image apple-img"></div>
+                                <div class="item-info">
+                                    <h4>Organic Apples</h4>
+                                    <p class="item-meta">Quantity: 2 kg</p>
+                                    <p class="item-meta">Price: 502 Birr/kg</p>
+                                </div>
+                                <div class="item-total">1,004 Birr</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-right">
+                    <div class="summary-card">
+                        <div class="card-header">
+                            <h2>💰 Order Summary</h2>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span>3,618 Birr</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Delivery Fee:</span>
+                                <span class="free">Free</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax (15%):</span>
+                                <span>543 Birr</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total">
+                                <span>Total Amount:</span>
+                                <span class="total-amount">4,161 Birr</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="next-steps-card">
+                        <div class="card-header">
+                            <h2>📋 What's Next?</h2>
+                        </div>
+                        <div class="steps-content">
+                            <div class="step-item">
+                                <div class="step-number">1</div>
+                                <div class="step-text">
+                                    <h4>Order Confirmation</h4>
+                                    <p>You'll receive an email confirmation shortly</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">2</div>
+                                <div class="step-text">
+                                    <h4>Order Processing</h4>
+                                    <p>We'll prepare your fresh products</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">3</div>
+                                <div class="step-text">
+                                    <h4>Delivery</h4>
+                                    <p>Your order will be delivered to your address</p>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-number">4</div>
+                                <div class="step-text">
+                                    <h4>Payment</h4>
+                                    <p>Pay the delivery agent upon receipt</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="support-card">
+                        <div class="support-icon">💬</div>
+                        <h3>Need Help?</h3>
+                        <p>If you have any questions about your order, feel free to contact us.</p>
+                        <div class="support-buttons">
+                            <a href="contact.html" class="btn-contact">Contact Support</a>
+                            <a href="tel:+251912733783" class="btn-call">📞 Call Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="index.html" class="btn-home"><span>← Back to Home</span></a>
+                <a href="Product.html" class="btn-continue"><span>Continue Shopping</span></a>
+            </div>
+
+            <div class="thank-you-card">
+                <h2>Thank You for Supporting Local Farmers! 🌾</h2>
+                <p>Your purchase helps support sustainable agriculture and local farming communities. We appreciate your trust in AgriE-Commerce.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Agri<span>E-Commerce</span></h3>
+                    <p>Fresh agricultural products directly from farmers to your doorstep.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="Product.html">Products</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>📍 Haramaya University</p>
+                    <p>📞 +251 912 733 783</p>
+                    <p>📧 contact@agriecommerce.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AgriE-Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

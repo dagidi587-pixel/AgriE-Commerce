@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - AgriE-Commerce</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                Agri<span class="text-warning">E-Commerce</span>
+                <small class="d-block fs-6 text-light opacity-75">Fresh from farm to your home</small>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cart.html">
+                            <i class="bi bi-cart3"></i> Cart
+                            <span class="badge bg-warning text-dark ms-1" id="cartBadge">3</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-success text-white py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="h2 fw-bold mb-2">Shopping Cart</h1>
+                    <p class="mb-0">Review your items before checkout</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <div class="d-flex align-items-center justify-content-lg-end gap-3">
+                        <i class="bi bi-cart3 fs-1"></i>
+                        <div>
+                            <div class="h4 mb-0" id="itemCount">3</div>
+                            <small>Items in Cart</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="py-5" id="cartSection">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Cart Items -->
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Cart Items</h5>
+                            <button class="btn btn-outline-danger btn-sm" onclick="clearCart()">
+                                <i class="bi bi-trash"></i> Clear Cart
+                            </button>
+                        </div>
+                        <div class="card-body p-0" id="cartItems">
+                            <!-- Cart items will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Continue Shopping -->
+                    <div class="mt-4">
+                        <a href="products.html" class="btn btn-outline-success">
+                            <i class="bi bi-arrow-left"></i> Continue Shopping
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm sticky-top" style="top: 100px;">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Order Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Subtotal (<span id="summaryItemCount">3</span> items):</span>
+                                <span class="fw-bold" id="subtotal">2800 Birr</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Shipping:</span>
+                                <span class="fw-bold">100 Birr</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Tax (5%):</span>
+                                <span class="fw-bold" id="tax">140 Birr</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="h5">Total:</span>
+                                <span class="h5 text-success fw-bold" id="total">3040 Birr</span>
+                            </div>
+                            
+                            <!-- Promo Code -->
+                            <div class="mb-4">
+                                <label for="promoCode" class="form-label">Promo Code</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="promoCode" placeholder="Enter code">
+                                    <button class="btn btn-outline-success" type="button" onclick="applyPromoCode()">Apply</button>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <a href="checkout.html" class="btn btn-success btn-lg" id="checkoutBtn">
+                                    <i class="bi bi-credit-card"></i> Proceed to Checkout
+                                </a>
+                                <button class="btn btn-outline-success" onclick="saveForLater()">
+                                    <i class="bi bi-bookmark"></i> Save for Later
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Products -->
+                    <div class="card border-0 shadow-sm mt-4">
+                        <div class="card-header bg-light">
+                            <h6 class="mb-0">You might also like</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="card border-0">
+                                        <img src="imges/imges/tom.jpg" class="card-img-top rounded" alt="Organic Tomatoes" style="height: 80px; object-fit: cover;">
+                                        <div class="card-body p-2">
+                                            <h6 class="card-title small text-success mb-1">Organic Tomatoes</h6>
+                                            <p class="small text-success fw-bold mb-1">350 Birr/kg</p>
+                                            <button class="btn btn-success btn-sm w-100" onclick="addRecommendedItem('Organic Tomatoes', 350, 'imges/imges/tom.jpg')">Add</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="card border-0">
+                                        <img src="imges/imges/car.jpg" class="card-img-top rounded" alt="Fresh Carrots" style="height: 80px; object-fit: cover;">
+                                        <div class="card-body p-2">
+                                            <h6 class="card-title small text-success mb-1">Fresh Carrots</h6>
+                                            <p class="small text-success fw-bold mb-1">288 Birr/kg</p>
+                                            <button class="btn btn-success btn-sm w-100" onclick="addRecommendedItem('Fresh Carrots', 288, 'imges/imges/car.jpg')">Add</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Empty Cart State -->
+    <section class="py-5 d-none" id="emptyCart">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 text-center">
+                    <i class="bi bi-cart-x display-1 text-muted mb-4"></i>
+                    <h3 class="text-muted mb-3">Your cart is empty</h3>
+                    <p class="text-muted mb-4">Looks like you haven't added any items to your cart yet.</p>
+                    <a href="products.html" class="btn btn-success btn-lg">
+                        <i class="bi bi-shop"></i> Start Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-success text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">AgriE-Commerce</h5>
+                    <p class="text-light opacity-75">
+                        Fresh agricultural products directly from farmers to your doorstep. 
+                        Supporting local agriculture since 2023.
+                    </p>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light text-decoration-none opacity-75">Home</a></li>
+                        <li><a href="products.html" class="text-light text-decoration-none opacity-75">Products</a></li>
+                        <li><a href="cart.html" class="text-light text-decoration-none opacity-75">Cart</a></li>
+                        <li><a href="about.html" class="text-light text-decoration-none opacity-75">About</a></li>
+                        <li><a href="contact.html" class="text-light text-decoration-none opacity-75">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Connect With Us</h6>
+                    <div class="d-flex gap-3 mb-3">
+                        <a href="#" class="text-light"><i class="bi bi-facebook fs-4"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-twitter fs-4"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-instagram fs-4"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-linkedin fs-4"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-light opacity-75">&copy; 2025 AgriE-Commerce. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0 text-light opacity-75">Supporting sustainable farming practices</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Cart Functionality -->
+    <script>
+        // Sample cart data - in a real app, this would come from localStorage or a database
+        let cartItems = [
+            {
+                id: 1,
+                name: 'Organic Vegetable Seeds',
+                price: 200,
+                quantity: 2,
+                image: 'imges/imges/ov.jpg',
+                description: 'Premium quality organic seeds',
+                farmer: 'SeedCorp'
+            },
+            {
+                id: 2,
+                name: 'Organic Fertilizer',
+                price: 400,
+                quantity: 1,
+                image: 'imges/imges/DIY_organic_fertilizer_.jpg',
+                description: 'Natural fertilizer for enhanced soil nutrition',
+                farmer: 'EcoFarm'
+            },
+            {
+                id: 3,
+                name: 'Garden Tool Set',
+                price: 2000,
+                quantity: 1,
+                image: 'imges/imges/tool.jpg',
+                description: 'Complete set of essential gardening tools',
+                farmer: 'ToolMaster'
+            }
+        ];
+
+        // Save cart to localStorage (for persistence between pages)
+        function saveCartToStorage() {
+            localStorage.setItem('agriCart', JSON.stringify(cartItems));
+        }
+
+        // Load cart from localStorage on page load
+        function loadCartFromStorage() {
+            const savedCart = localStorage.getItem('agriCart');
+            if (savedCart) {
+                cartItems = JSON.parse(savedCart);
+            }
+        }
+
+        // Initialize cart on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCartFromStorage();
+            renderCart();
+            updateCartSummary();
+        });
+
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            
+            if (cartItems.length === 0) {
+                showEmptyCart();
+                return;
+            }
+
+            let cartHTML = '';
+            cartItems.forEach((item, index) => {
+                cartHTML += `
+                    <div class="cart-item border-bottom p-4" data-item-id="${item.id}">
+                        <div class="row align-items-center">
+                            <div class="col-md-2">
+                                <img src="${item.image}" class="img-fluid rounded" alt="${item.name}" style="height: 80px; width: 80px; object-fit: cover;">
+                            </div>
+                            <div class="col-md-4">
+                                <h6 class="text-success mb-1">${item.name}</h6>
+                                <p class="text-muted small mb-1">${item.description}</p>
+                                <small class="text-muted">By: ${item.farmer}</small>
+                            </div>
+                            <div class="col-md-2">
+                                <span class="fw-bold text-success">${item.price} Birr</span>
+                                <small class="text-muted d-block">per unit</small>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="input-group input-group-sm">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(${item.id}, -1)">
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+                                    <input type="number" class="form-control text-center quantity-input" value="${item.quantity}" min="1" readonly>
+                                    <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity(${item.id}, 1)">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-1 text-end">
+                                <span class="fw-bold item-total">${item.price * item.quantity} Birr</span>
+                            </div>
+                            <div class="col-md-1 text-end">
+                                <button class="btn btn-outline-danger btn-sm" onclick="removeItem(${item.id})" title="Remove item">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsContainer.innerHTML = cartHTML;
+        }
+
+        function updateQuantity(itemId, change) {
+            const item = cartItems.find(item => item.id === itemId);
+            if (item) {
+                item.quantity = Math.max(1, item.quantity + change);
+                saveCartToStorage();
+                renderCart();
+                updateCartSummary();
+                showNotification(`Updated ${item.name} quantity to ${item.quantity}`);
+            }
+        }
+
+        function removeItem(itemId) {
+            const item = cartItems.find(item => item.id === itemId);
+            if (item && confirm(`Are you sure you want to remove ${item.name} from your cart?`)) {
+                cartItems = cartItems.filter(item => item.id !== itemId);
+                saveCartToStorage();
+                renderCart();
+                updateCartSummary();
+                showNotification(`${item.name} removed from cart`);
+                
+                if (cartItems.length === 0) {
+                    showEmptyCart();
+                }
+            }
+        }
+
+        function clearCart() {
+            if (cartItems.length > 0 && confirm('Are you sure you want to clear your entire cart?')) {
+                cartItems = [];
+                saveCartToStorage();
+                showEmptyCart();
+                showNotification('Cart cleared successfully');
+            }
+        }
+
+        function updateCartSummary() {
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = cartItems.length > 0 ? 100 : 0;
+            const tax = Math.round(subtotal * 0.05);
+            const total = subtotal + shipping + tax;
+
+            document.getElementById('subtotal').textContent = subtotal + ' Birr';
+            document.getElementById('tax').textContent = tax + ' Birr';
+            document.getElementById('total').textContent = total + ' Birr';
+            document.getElementById('itemCount').textContent = cartItems.length;
+            document.getElementById('summaryItemCount').textContent = cartItems.length;
+            document.getElementById('cartBadge').textContent = cartItems.length;
+
+            // Update checkout button
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (cartItems.length === 0) {
+                checkoutBtn.classList.add('disabled');
+                checkoutBtn.setAttribute('aria-disabled', 'true');
+            } else {
+                checkoutBtn.classList.remove('disabled');
+                checkoutBtn.removeAttribute('aria-disabled');
+            }
+        }
+
+        function showEmptyCart() {
+            document.getElementById('cartSection').classList.add('d-none');
+            document.getElementById('emptyCart').classList.remove('d-none');
+            updateCartSummary();
+        }
+
+        function addRecommendedItem(name, price, image) {
+            const newId = Math.max(...cartItems.map(item => item.id), 0) + 1;
+            const existingItem = cartItems.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+                showNotification(`Added another ${name} to cart`);
+            } else {
+                cartItems.push({
+                    id: newId,
+                    name: name,
+                    price: price,
+                    quantity: 1,
+                    image: image,
+                    description: 'Recommended product',
+                    farmer: 'Local Farm'
+                });
+                showNotification(`${name} added to cart`);
+            }
+            
+            // Save to localStorage
+            saveCartToStorage();
+            
+            // Show cart section if it was empty
+            if (document.getElementById('emptyCart').classList.contains('d-none') === false) {
+                document.getElementById('cartSection').classList.remove('d-none');
+                document.getElementById('emptyCart').classList.add('d-none');
+            }
+            
+            renderCart();
+            updateCartSummary();
+        }
+
+        function applyPromoCode() {
+            const promoCode = document.getElementById('promoCode').value.trim().toLowerCase();
+            const validCodes = {
+                'save10': 0.1,
+                'farmer20': 0.2,
+                'organic15': 0.15
+            };
+
+            if (validCodes[promoCode]) {
+                const discount = validCodes[promoCode];
+                showNotification(`Promo code applied! ${Math.round(discount * 100)}% discount`);
+                // In a real app, you'd apply the discount to the total
+            } else if (promoCode) {
+                showNotification('Invalid promo code', 'error');
+            }
+        }
+
+        function saveForLater() {
+            if (cartItems.length > 0) {
+                showNotification('Items saved for later! You can find them in your account.');
+            } else {
+                showNotification('No items to save', 'error');
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'error' ? 'danger' : 'success'} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 100px; right: 20px; z-index: 1050; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Save cart to localStorage (for persistence between pages)
+        function saveCartToStorage() {
+            localStorage.setItem('agriCart', JSON.stringify(cartItems));
+        }
+
+        // Load cart from localStorage
+        function loadCartFromStorage() {
+            const savedCart = localStorage.getItem('agriCart');
+            if (savedCart) {
+                cartItems = JSON.parse(savedCart);
+            }
+        }
+
+        // Save cart whenever it changes
+        window.addEventListener('beforeunload', saveCartToStorage);
+        
+        // Load cart on page load
+        loadCartFromStorage();
+    </script>
+</body>
+</html>

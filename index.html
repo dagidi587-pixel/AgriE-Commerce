@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriE-Commerce - Fresh Farm Products</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                Agri<span class="text-warning">E-Commerce</span>
+                <small class="d-block fs-6 text-light opacity-75">Fresh from farm to your home</small>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="bi bi-cart3"></i> Cart
+                            <span class="badge bg-warning text-dark ms-1">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-success text-white">
+        <div class="container">
+            <div class="row align-items-center min-vh-100 pt-5">
+                <div class="col-lg-6">
+                    <h2 class="text-success-emphasis mb-3">Fresh Organic Produce</h2>
+                    <h1 class="display-4 fw-bold mb-4">Direct from Local Farmers</h1>
+                    <p class="lead mb-4">
+                        Buy fresh vegetables, fruits, grains, and dairy products directly from trusted farmers.
+                        Supporting local agriculture has never been easier.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="products.html" class="btn btn-warning btn-lg px-4">
+                            <i class="bi bi-shop"></i> Shop Now
+                        </a>
+                        <a href="#farmers" class="btn btn-outline-light btn-lg px-4">
+                            <i class="bi bi-people"></i> Meet Our Farmers
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="card bg-transparent border-0">
+                                <img src="imges/imges/fresh.avif" class="card-img rounded-3 shadow" alt="Fresh Vegetables">
+                                <div class="card-img-overlay d-flex align-items-end">
+                                    <h5 class="card-title text-white bg-dark bg-opacity-75 px-3 py-2 rounded">Fresh Vegetables</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card bg-transparent border-0">
+                                <img src="imges/imges/grain.jpg" class="card-img rounded-3 shadow" alt="Quality Grains">
+                                <div class="card-img-overlay d-flex align-items-end">
+                                    <h5 class="card-title text-white bg-dark bg-opacity-75 px-3 py-2 rounded">Quality Grains</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card bg-transparent border-0">
+                                <img src="imges/imges/orginc.jpg" class="card-img rounded-3 shadow" alt="Organic Fruits" style="height: 200px; object-fit: cover;">
+                                <div class="card-img-overlay d-flex align-items-end">
+                                    <h5 class="card-title text-white bg-dark bg-opacity-75 px-3 py-2 rounded">Organic Fruits</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section id="products" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-success">Featured Products</h2>
+                <p class="lead text-muted">Fresh from the farm, delivered to you</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="imges/imges/tom.jpg" class="card-img-top" alt="Organic Tomatoes" style="height: 200px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-success">Organic Tomatoes</h5>
+                            <p class="card-text text-muted">Fresh red tomatoes grown without chemicals</p>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="h5 text-success mb-0">350 Birr/kg</span>
+                                    <small class="text-muted">Farmer: Dagim Tola</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-success" onclick="addToCart('Organic Tomatoes', 350, 'imges/imges/tom.jpg', 'Fresh red tomatoes grown without chemicals', 'Dagim Tola')">
+                                        <i class="bi bi-cart-plus"></i> Add to Cart
+                                    </button>
+                                    <button class="btn btn-outline-warning">
+                                        <i class="bi bi-lightning"></i> Buy Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="imges/imges/car.jpg" class="card-img-top" alt="Fresh Carrots" style="height: 200px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-success">Fresh Carrots</h5>
+                            <p class="card-text text-muted">Sweet and crunchy organic carrots</p>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="h5 text-success mb-0">288 Birr/kg</span>
+                                    <small class="text-muted">Farmer: Sumeya Tofiq</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-success" onclick="addToCart('Fresh Carrots', 288, 'imges/imges/car.jpg', 'Sweet and crunchy organic carrots', 'Sumeya Tofiq')">
+                                        <i class="bi bi-cart-plus"></i> Add to Cart
+                                    </button>
+                                    <button class="btn btn-outline-warning">
+                                        <i class="bi bi-lightning"></i> Buy Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="imges/imges/apple.jpg" class="card-img-top" alt="Organic Apples" style="height: 200px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-success">Organic Apples</h5>
+                            <p class="card-text text-muted">Fresh apples from mountain orchards</p>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="h5 text-success mb-0">502 Birr/kg</span>
+                                    <small class="text-muted">Farmer: Apple Valley</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-success" onclick="addToCart('Organic Apples', 502, 'imges/imges/apple.jpg', 'Fresh apples from mountain orchards', 'Apple Valley')">
+                                        <i class="bi bi-cart-plus"></i> Add to Cart
+                                    </button>
+                                    <button class="btn btn-outline-warning">
+                                        <i class="bi bi-lightning"></i> Buy Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="imges/imges/wheat.jpg" class="card-img-top" alt="Whole Wheat" style="height: 200px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-success">Whole Wheat</h5>
+                            <p class="card-text text-muted">Organic whole wheat grains</p>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="h5 text-success mb-0">700 Birr/kg</span>
+                                    <small class="text-muted">Farmer: Wheat Fields</small>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-success" onclick="addToCart('Whole Wheat', 700, 'imges/imges/wheat.jpg', 'Organic whole wheat grains', 'Wheat Fields')">
+                                        <i class="bi bi-cart-plus"></i> Add to Cart
+                                    </button>
+                                    <button class="btn btn-outline-warning">
+                                        <i class="bi bi-lightning"></i> Buy Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="products.html" class="btn btn-outline-success btn-lg">
+                    <i class="bi bi-arrow-right"></i> View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Farmers Section -->
+    <section id="farmers" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-success">Our Trusted Farmers</h2>
+                <p class="lead text-muted">Meet the people who grow your food</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="imges/imges/dagi.jpg" class="card-img-top" alt="Dagim Tola" style="height: 250px; object-fit: cover;">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-success">Dagim Tola</h5>
+                            <p class="text-muted mb-2">Green Valley Farm</p>
+                            <p class="card-text">Specializes in vegetables and herbs</p>
+                            <div class="text-warning mb-3">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <span class="text-muted ms-2">(4.8)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="imges/imges/Sumeya.jpg" class="card-img-top" alt="Sumeya Tofiq" style="height: 250px; object-fit: cover;">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-success">Sumeya Tofiq</h5>
+                            <p class="text-muted mb-2">Organic Orchard</p>
+                            <p class="card-text">Fruit specialist - apples, oranges</p>
+                            <div class="text-warning mb-3">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <span class="text-muted ms-2">(4.9)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="imges/imges/nejib.jpg" class="card-img-top" alt="Nejib" style="height: 250px; object-fit: cover;">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-success">Nejib</h5>
+                            <p class="text-muted mb-2">Rice Fields Co.</p>
+                            <p class="card-text">Grains and rice production</p>
+                            <div class="text-warning mb-3">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star"></i>
+                                <span class="text-muted ms-2">(4.6)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="display-5 fw-bold text-success mb-4">About AgriE-Commerce</h2>
+                    <p class="lead mb-5">
+                        We connect local farmers directly with consumers, eliminating middlemen and ensuring fair prices
+                        for both farmers and customers. Our platform makes it easy to buy fresh, organic produce while
+                        supporting sustainable agriculture.
+                    </p>
+
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-truck fs-2"></i>
+                                </div>
+                                <h5 class="text-success">Fast Delivery</h5>
+                                <p class="text-muted">Harvested fresh and delivered within 24 hours</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-heart fs-2"></i>
+                                </div>
+                                <h5 class="text-success">Support Local</h5>
+                                <p class="text-muted">100% of profit goes directly to farmers</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                    <i class="bi bi-shield-check fs-2"></i>
+                                </div>
+                                <h5 class="text-success">Quality Guaranteed</h5>
+                                <p class="text-muted">All products are quality checked and certified</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-success">Contact Us</h2>
+                <p class="lead text-muted">Get in touch with our team</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body d-flex align-items-center">
+                                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                        <i class="bi bi-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-success mb-1">Email</h6>
+                                        <p class="mb-0 text-muted">contact@agriecommerce.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body d-flex align-items-center">
+                                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                        <i class="bi bi-telephone"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-success mb-1">Phone</h6>
+                                        <p class="mb-0 text-muted">+251 955667788</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body d-flex align-items-center">
+                                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                        <i class="bi bi-geo-alt"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-success mb-1">Address</h6>
+                                        <p class="mb-0 text-muted">Haramaya University</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title text-success mb-4">Send Message</h5>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="name" class="form-label">Your Name</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">Your Email</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="message" class="form-label">Your Message</label>
+                                        <textarea class="form-control" id="message" rows="5" required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-success btn-lg">
+                                            <i class="bi bi-send"></i> Send Message
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-success text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">AgriE-Commerce</h5>
+                    <p class="text-light opacity-75">
+                        Fresh agricultural products directly from farmers to your doorstep. 
+                        Supporting local agriculture since 2023.
+                    </p>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light text-decoration-none opacity-75">Home</a></li>
+                        <li><a href="products.html" class="text-light text-decoration-none opacity-75">Products</a></li>
+                        <li><a href="#farmers" class="text-light text-decoration-none opacity-75">Farmers</a></li>
+                        <li><a href="about.html" class="text-light text-decoration-none opacity-75">About</a></li>
+                        <li><a href="contact.html" class="text-light text-decoration-none opacity-75">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Connect With Us</h6>
+                    <div class="d-flex gap-3 mb-3">
+                        <a href="#" class="text-light"><i class="bi bi-facebook fs-4"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-twitter fs-4"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-instagram fs-4"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-linkedin fs-4"></i></a>
+                    </div>
+                    <a href="vendor_Dashboard.html" class="btn btn-warning">
+                        <i class="bi bi-shop"></i> Vendor Dashboard
+                    </a>
+                </div>
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-light opacity-75">&copy; 2025 AgriE-Commerce. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0 text-light opacity-75">Supporting sustainable farming practices</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Cart functionality -->
+    <script>
+        // Cart management functions
+        function addToCart(name, price, image, description, farmer) {
+            // Get existing cart from localStorage
+            let cart = JSON.parse(localStorage.getItem('agriCart') || '[]');
+            
+            // Check if item already exists
+            const existingItem = cart.find(item => item.name === name);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+                showNotification(`Added another ${name} to cart`);
+            } else {
+                const newId = Math.max(...cart.map(item => item.id), 0) + 1;
+                cart.push({
+                    id: newId,
+                    name: name,
+                    price: price,
+                    quantity: 1,
+                    image: image,
+                    description: description,
+                    farmer: farmer
+                });
+                showNotification(`${name} added to cart`);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('agriCart', JSON.stringify(cart));
+            
+            // Update cart badge
+            updateCartBadge();
+        }
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('agriCart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.querySelector('.badge');
+            if (badge) {
+                badge.textContent = totalItems;
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'error' ? 'danger' : 'success'} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 100px; right: 20px; z-index: 1050; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Update cart badge on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartBadge();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #e9f5ec;
+            /* light green background */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            margin: 80px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #cde9d6;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2b7a36;
+            /* dark green */
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #4b7156;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #2d5335;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+            border: 1px solid #9fcca7;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+            background: #f5fff7;
+        }
+
+        input:focus {
+            border-color: #2b7a36;
+            background: #ffffff;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #2b7a36;
+            /* main green */
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #25652e;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #2b7a36;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Forgot Password</h2>
+        <p>Enter your email address to reset your password.</p>
+
+        <form>
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <button class="btn">Reset Password</button>
+        </form>
+
+        <a href="login.html" class="back-link">Back to Login</a>
+    </div>
+
+</body>
+
+</html>
